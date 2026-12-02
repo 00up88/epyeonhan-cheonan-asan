@@ -694,7 +694,20 @@
   });
   el.addEventListener('click', function (e) { if (e.target === el) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  cta.addEventListener('click', function () { close(); });
+  cta.addEventListener('click', function () {
+    close();
+    /* 이미지 로딩 등으로 상담 섹션 위치가 밀렸을 때를 대비해 한 번 더 맞춘다 */
+    window.setTimeout(function () {
+      var t = document.getElementById('apply');
+      if (!t) return;
+      var r = t.getBoundingClientRect();
+      if (Math.abs(r.top - 8) <= 40) return;
+      var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var y = r.top + sy - 8;
+      if (y < 0) y = 0;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+    }, 700);
+  });
 })();
 </script>
 
