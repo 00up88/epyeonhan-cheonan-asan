@@ -355,6 +355,53 @@
     box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.5);
   }
   .dock svg{width:16px;height:16px;flex:0 0 auto}
+
+  /* ===== 첫 화면 팝업 ===== */
+  html.pop-lock,body.pop-lock{overflow:hidden}
+  .pop{
+    position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:rgba(5,14,28,.68);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    animation:popFade .22s ease both;
+  }
+  .pop[hidden]{display:none}
+  .pop-box{
+    width:min(424px,100%);max-height:100%;display:flex;flex-direction:column;
+    background:#0b1a2f;border-radius:16px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.46);
+    animation:popIn .26s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .pop-shot{flex:1 1 auto;min-height:0;overflow:auto;background:#0b1a2f}
+  .pop-shot img{
+    display:block;width:100%;height:auto;margin:0 auto;object-fit:contain;
+    max-height:calc(100vh - 148px);max-height:calc(100dvh - 148px);
+  }
+  .pop-cta{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:58px;
+    background:linear-gradient(180deg,#e5353a 0%,#c4151c 58%,#a80f16 100%);
+    color:#fff;font-size:17.5px;font-weight:800;letter-spacing:-0.02em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .pop-cta .chev{font-size:19px;line-height:1;letter-spacing:0;transform:translateY(-1px)}
+  .pop-cta:active{filter:brightness(.94)}
+  .pop-bar{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;background:#232a33}
+  .pop-bar button{
+    border:0;background:none;color:rgba(255,255,255,.86);font-family:inherit;
+    font-size:13.5px;font-weight:500;letter-spacing:-0.01em;min-height:48px;cursor:pointer;
+    touch-action:manipulation;
+  }
+  .pop-bar button+button{border-left:1px solid rgba(255,255,255,.16)}
+  .pop-bar button:active{background:rgba(255,255,255,.07)}
+  @keyframes popFade{from{opacity:0}to{opacity:1}}
+  @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @media (max-width:400px){
+    .pop{padding:10px}
+    .pop-cta{min-height:54px;font-size:16.5px}
+    .pop-bar button{min-height:44px;font-size:13px}
+    .pop-shot img{max-height:calc(100vh - 138px);max-height:calc(100dvh - 138px)}
+  }
+  @media (prefers-reduced-motion:reduce){.pop,.pop-box{animation:none}}
 </style>
 
 <!-- Google tag (gtag.js) - Google Ads AW-18593781459 -->
@@ -375,6 +422,23 @@
 </script>
 </head>
 <body>
+
+<!-- 첫 화면 팝업 : 2030 천안·아산역 핵심 성장거점 -->
+<div class="pop" id="pop2030" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+  <div class="pop-box">
+    <h2 id="popTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">2030년 천안·아산역 대한민국 핵심 성장거점 · 천안아산역 e편한세상시티 잔여세대 혜택 안내</h2>
+    <div class="pop-shot">
+      <img src="assets/popup-2030.jpg" width="1080" height="1500"
+           alt="2030년 천안·아산역. 반도체·AI·교통·MICE가 모이는 대한민국 핵심 성장거점, 천안아산역 e편한세상시티. 4대 개발호재 — 삼성디스플레이 A7 2029년 하반기 양산, 천안아산역 복합환승센터 2030년 완공 목표, AI특화시범도시(K-AI시티) 총 6,109억원, 평택~오송 2고속철도 복선화 2028년 하반기 준공. 실입주금 8천만 원 · 계약금 500만 원 · 1억 5천만 원 상당 할인 혜택 효과 · 즉시입주">
+    </div>
+    <a class="pop-cta" href="#apply" id="popCta">관심고객등록 <span class="chev" aria-hidden="true">&raquo;</span></a>
+    <div class="pop-bar">
+      <button type="button" id="popHide">3일간 보지 않기</button>
+      <button type="button" id="popClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="page">
 
   <!-- 상단 바 -->
@@ -584,6 +648,55 @@
   </a>
   <a class="d-apply" href="#apply">상담 신청하기</a>
 </div>
+
+<script>
+/* 첫 화면 팝업 : 3일간 보지 않기(localStorage) · 관심고객등록 → 상담 섹션 이동 */
+(function () {
+  var KEY = 'epc_popup_hide_until';
+  var el = document.getElementById('pop2030');
+  if (!el) return;
+  var cta = document.getElementById('popCta');
+  var hideBtn = document.getElementById('popHide');
+  var closeBtn = document.getElementById('popClose');
+
+  function read() {
+    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function write(v) {
+    try { window.localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  function suppressed() {
+    var raw = read();
+    if (!raw) return false;
+    var until = parseInt(raw, 10);
+    if (!until || isNaN(until)) return false;
+    return Date.now() < until;
+  }
+  function open() {
+    el.hidden = false;
+    document.documentElement.className += ' pop-lock';
+    document.body.className += ' pop-lock';
+    try { cta.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    if (el.hidden) return;
+    el.hidden = true;
+    document.documentElement.className = document.documentElement.className.replace(/\s*pop-lock/g, '');
+    document.body.className = document.body.className.replace(/\s*pop-lock/g, '');
+  }
+
+  if (!suppressed()) window.setTimeout(open, 320);
+
+  closeBtn.addEventListener('click', close);
+  hideBtn.addEventListener('click', function () {
+    write(String(Date.now() + 3 * 24 * 60 * 60 * 1000));
+    close();
+  });
+  el.addEventListener('click', function (e) { if (e.target === el) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  cta.addEventListener('click', function () { close(); });
+})();
+</script>
 
 <script>
 /* 하단 고정 바·중간 CTA의 '상담신청'을 어떤 브라우저(인앱 웹뷰 포함)에서도 확실히 이동시킨다 */
