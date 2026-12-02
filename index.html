@@ -696,8 +696,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   cta.addEventListener('click', function () {
     close();
-    /* 이미지 로딩 등으로 상담 섹션 위치가 밀렸을 때를 대비해 한 번 더 맞춘다 */
-    window.setTimeout(function () {
+    /* 이미지·폰트 로딩으로 상담 섹션 위치가 밀렸을 수 있으니 몇 번 더 맞춘다 */
+    var cancelled = false;
+    function cancel() { cancelled = true; }
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    function align() {
+      if (cancelled) return;
       var t = document.getElementById('apply');
       if (!t) return;
       var r = t.getBoundingClientRect();
@@ -706,7 +711,8 @@
       var y = r.top + sy - 8;
       if (y < 0) y = 0;
       try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
-    }, 700);
+    }
+    [600, 1300, 2100, 3000].map(function (ms) { window.setTimeout(align, ms); });
   });
 })();
 </script>
