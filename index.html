@@ -860,9 +860,10 @@
   var TEL = '01088165918';
   var PREFIX = '[이편한세상시티 천안아산역] ';
 
-  /* 다가오는 토·일요일을 매 접속 시점에 계산해 버튼 라벨과 data-slot을 채운다.
-     오늘이 토요일이면 토요일 칸, 일요일이면 일요일 칸이 오늘 날짜가 된다.
-     JS가 없는 환경에서는 HTML에 적힌 라벨이 그대로 남는다. */
+  /* 다가오는 토·일요일을 매 접속 시점에 계산해 두 버튼을 날짜 오름차순으로 채운다.
+     오늘이 토·일요일이면 그 칸은 '오늘 (토)/(일)'로 표기하고, 문자 본문에는 '오늘' 대신
+     실제 날짜를 넣는다(받는 사람이 날짜를 바로 알 수 있게). JS가 없는 환경에서는
+     HTML에 적힌 라벨이 그대로 남는다. */
   (function () {
     var today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -872,21 +873,24 @@
       d.setDate(d.getDate() + n);
       return d;
     }
-    var sat = dow === 6 ? addDays(0) : addDays((6 - dow + 7) % 7);
-    var sun = dow === 0 ? addDays(0) : addDays((7 - dow) % 7);
-    function label(d) {
+    var days;
+    if (dow === 6) days = [addDays(0), addDays(1)];        /* 토: 오늘·내일 */
+    else if (dow === 0) days = [addDays(0), addDays(6)];   /* 일: 오늘·다음 토(날짜 순서) */
+    else days = [addDays((6 - dow + 7) % 7), addDays((7 - dow) % 7)];
+    function dateLabel(d) {
       return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
     }
-    function fill(idx, d, name) {
+    function fill(idx, d) {
       var btn = slots[idx];
       if (!btn) return;
-      var lab = label(d);
+      var name = d.getDay() === 6 ? '토' : '일';
+      var lab = dateLabel(d);
       var b = btn.querySelector('b');
-      if (b) b.textContent = lab + ' (' + name + ')';
+      if (b) b.textContent = (d.getTime() === today.getTime() ? '오늘 (' + name + ')' : lab + ' (' + name + ')');
       btn.setAttribute('data-slot', lab + '(' + name + ') 오후 2시');
     }
-    fill(0, sat, '토');
-    fill(1, sun, '일');
+    fill(0, days[0]);
+    fill(1, days[1]);
   })();
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
