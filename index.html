@@ -818,18 +818,23 @@
   /* 팝업 이미지가 실제로 그려진 뒤에 열어, 느린 회선에서 빈 남색 박스가 보이지 않게 한다 */
   var popImg = el.querySelector('.pop-shot img');
   var opened = false;
+  var skip = false;
   function openOnce() {
-    if (opened) return;
+    if (opened || skip) return;
     opened = true;
     open();
   }
   if (!suppressed()) {
-    var fallback = window.setTimeout(openOnce, 1600);
-    if (popImg && !popImg.complete) {
-      popImg.addEventListener('load', function () { window.clearTimeout(fallback); openOnce(); });
-      popImg.addEventListener('error', function () { window.clearTimeout(fallback); openOnce(); });
-    } else {
+    if (!popImg || (popImg.complete && popImg.naturalWidth > 0)) {
       window.setTimeout(openOnce, 320);
+    } else if (popImg.complete) {
+      /* 이미지 자체가 깨졌으면 빈 팝업을 띄우지 않는다 */
+      skip = true;
+    } else {
+      /* 느린 회선에서도 그림이 준비된 뒤에 열고, 로딩 신호를 놓친 경우만 4초 뒤 연다 */
+      var fallback = window.setTimeout(openOnce, 4000);
+      popImg.addEventListener('load', function () { window.clearTimeout(fallback); openOnce(); });
+      popImg.addEventListener('error', function () { window.clearTimeout(fallback); });
     }
   }
 
