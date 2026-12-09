@@ -861,21 +861,25 @@
   var PREFIX = '[이편한세상시티 천안아산역] ';
 
   /* 다가오는 토·일요일을 매 접속 시점에 계산해 두 버튼을 날짜 오름차순으로 채운다.
-     오늘이 토·일요일이면 그 칸은 '오늘 (토)/(일)'로 표기하고, 문자 본문에는 '오늘' 대신
-     실제 날짜를 넣는다(받는 사람이 날짜를 바로 알 수 있게). JS가 없는 환경에서는
-     HTML에 적힌 라벨이 그대로 남는다. */
+     오늘이 토·일요일이고 아직 오후 2시(방문 시각) 전이면 그 칸은 '오늘 (토)/(일)'로 표기하고,
+     오후 2시를 넘긴 뒤에는 오늘 칸을 쓰지 않고 다음 주말(다음 토·일)로 넘긴다.
+     문자 본문에는 '오늘' 대신 실제 날짜를 넣는다(받는 사람이 날짜를 바로 알 수 있게).
+     JS가 없는 환경에서는 HTML에 적힌 라벨이 그대로 남는다. */
   (function () {
-    var today = new Date();
+    var now = new Date();
+    var today = new Date(now.getTime());
     today.setHours(0, 0, 0, 0);
     var dow = today.getDay();
+    /* 오늘 오후 2시 00분을 지났는지(정각 14:00은 아직 지나지 않은 것으로 본다) */
+    var past2pm = now.getTime() > today.getTime() + 14 * 60 * 60 * 1000;
     function addDays(n) {
       var d = new Date(today.getTime());
       d.setDate(d.getDate() + n);
       return d;
     }
     var days;
-    if (dow === 6) days = [addDays(0), addDays(1)];        /* 토: 오늘·내일 */
-    else if (dow === 0) days = [addDays(0), addDays(6)];   /* 일: 오늘·다음 토(날짜 순서) */
+    if (dow === 6) days = past2pm ? [addDays(7), addDays(8)] : [addDays(0), addDays(1)];   /* 토: 오늘·내일 / 2시 이후엔 다음 주말 */
+    else if (dow === 0) days = past2pm ? [addDays(6), addDays(7)] : [addDays(0), addDays(6)]; /* 일: 오늘·다음 토 / 2시 이후엔 다음 주말 */
     else days = [addDays((6 - dow + 7) % 7), addDays((7 - dow) % 7)];
     function dateLabel(d) {
       return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
