@@ -365,6 +365,41 @@
   .qz-tel .num{color:var(--gold-2);font-weight:800;letter-spacing:-0.01em}
   .qz-note{position:relative;margin:12px 0 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.72);letter-spacing:-0.01em}
 
+  /* ===== walkable infra ===== */
+  .infra-grid{margin-top:20px;display:grid;gap:11px}
+  .infra{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 15px 14px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .infra::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+    background:linear-gradient(90deg,var(--gold) 0%,rgba(201,162,92,0) 100%);
+  }
+  .infra-head{display:flex;align-items:center;gap:11px}
+  .infra-ico{
+    flex:0 0 42px;width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(160deg,#fbf5e8,#f2e6cf);
+    display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;
+  }
+  .infra-head .hx{min-width:0}
+  .infra-head h3{
+    margin:0;color:var(--ink);font-size:16.5px;font-weight:800;
+    letter-spacing:-0.04em;line-height:1.35;
+  }
+  .infra-head .walk{
+    display:inline-flex;align-items:center;gap:5px;margin-top:3px;
+    color:var(--gold-deep);font-size:11.5px;font-weight:700;letter-spacing:-0.01em;
+  }
+  .infra-head .walk::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .infra-list{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .infra-list li{
+    position:relative;padding-left:11px;
+    font-size:12.8px;line-height:1.58;color:#586574;letter-spacing:-0.022em;
+  }
+  .infra-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#dcc7a0}
+  .infra-list b{color:var(--navy-3);font-weight:700;margin-right:4px}
+  .infra-note{margin:13px 0 0;font-size:11.5px;line-height:1.6;color:#8a95a3;letter-spacing:-0.01em}
+
   /* ===== apply ===== */
   .apply-wrap{margin-top:50px}
   #apply{scroll-margin-top:8px}
@@ -716,6 +751,83 @@
            alt="KTX·SRT 천안아산역 승강장과 역 앞 광장, 뒤편으로 e편한세상시티 타워가 보이는 실제 현장 사진">
       <figcaption class="cap"><b>KTX·SRT 천안아산역</b>과 역 앞 광장</figcaption>
     </figure>
+  </section>
+
+  <!-- 도보권 생활 인프라 -->
+  <section class="sec" id="infra">
+    <p class="eyebrow">Walkable Infrastructure</p>
+    <h2>걸어서 해결되는<br><em>원스톱 생활 인프라</em></h2>
+    <p class="sec-lead">아울렛·백화점·대형마트부터 은행·병원까지, 집 앞 도보권에 모여 있습니다. 차 없이도 하루가 해결되는 입지입니다.</p>
+
+    <div class="infra-grid">
+      <article class="infra">
+        <div class="infra-head">
+          <div class="infra-ico" aria-hidden="true">🛍️</div>
+          <div class="hx">
+            <h3>모다아울렛</h3>
+            <span class="walk">천안펜타포트 · 바로 옆 도보권</span>
+          </div>
+        </div>
+        <ul class="infra-list">
+          <li><b>쇼핑</b>250여 개 패션·아웃도어·스포츠 브랜드, 영풍문고·올리브영·모던하우스</li>
+          <li><b>영화</b>CGV IMAX·4DX·SCREENX</li>
+          <li><b>외식</b>애슐리퀸즈·아웃백·VIPS 등 약 39개 식당·카페</li>
+          <li><b>장보기</b>같은 건물 지하 이마트 펜타포트점</li>
+          <li><b>편의</b>유아휴게실·수선실·헤어샵</li>
+        </ul>
+      </article>
+
+      <article class="infra">
+        <div class="infra-head">
+          <div class="infra-ico" aria-hidden="true">🏬</div>
+          <div class="hx">
+            <h3>갤러리아백화점 센터시티점</h3>
+            <span class="walk">불당동 방면 도보권</span>
+          </div>
+        </div>
+        <ul class="infra-list">
+          <li><b>쇼핑</b>400여 개 브랜드</li>
+          <li><b>식품관</b>지하 1층 — 뚜쥬루·와인샵·건강식품·자주(JAJU)·델리 25여 곳</li>
+          <li><b>식당가</b>8층 전문 식당가(사리원·매드포갈릭·정돈 등)·스타벅스</li>
+          <li><b>서비스</b>미용실·여행사·선물포장</li>
+          <li><b>문화</b>9층 하늘공원·문화센터·아트홀G</li>
+        </ul>
+      </article>
+
+      <article class="infra">
+        <div class="infra-head">
+          <div class="infra-ico" aria-hidden="true">🛒</div>
+          <div class="hx">
+            <h3>트레이더스 천안아산점</h3>
+            <span class="walk">장재리 · 도보/차량 3분</span>
+          </div>
+        </div>
+        <ul class="infra-list">
+          <li><b>장보기</b>창고형 대용량 매장 + 1층 노브랜드(소량·부부 장보기 편리) · 10:00~23:00</li>
+          <li><b>편의</b>푸드코트·카페·안경원·미용실·반려용품점</li>
+          <li><b>차량</b>건물 안 스피드메이트·스팀세차장·전기차 충전소</li>
+        </ul>
+      </article>
+
+      <article class="infra">
+        <div class="infra-head">
+          <div class="infra-ico" aria-hidden="true">🏦</div>
+          <div class="hx">
+            <h3>금융 · 병원</h3>
+            <span class="walk">도보권 금융·의료 인프라</span>
+          </div>
+        </div>
+        <ul class="infra-list">
+          <li><b>은행</b>KB국민은행(와이시티)·우리은행(희망로 100)·IBK기업은행(광장로 215)·배방농협(와이몰)</li>
+          <li><b>증권</b>삼성증권·미래에셋증권(고속철대로 147)</li>
+          <li><b>의원</b>역 앞 메디컬 상가(우성메디피아 등 치과·의원·약국)</li>
+          <li><b>병원</b>아산역 도보 5분 신도시이진병원 — 평일 야간·주말 진료</li>
+          <li><b>상급병원</b>순천향대 천안병원·단국대병원 차량 이동권</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="infra-note">※ 도보 거리는 단지 정문 기준이며 개인에 따라 차이가 있을 수 있습니다. 매장·진료 시간은 바뀔 수 있으니 방문 전 확인하세요.</p>
   </section>
 
   <!-- 상담 신청 -->
