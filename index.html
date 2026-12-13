@@ -250,6 +250,20 @@
   .feat .ico svg{width:20px;height:20px;stroke:var(--gold-deep);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .feat .txt .t{display:block;color:var(--ink);font-size:15.5px;font-weight:700;letter-spacing:-0.035em;line-height:1.4}
   .feat .txt .s{display:block;margin-top:4px;font-size:13px;line-height:1.55;color:var(--muted);letter-spacing:-0.015em}
+  .feat .txt .flag{
+    display:inline-block;margin-left:6px;vertical-align:2px;
+    font-size:10.5px;font-weight:800;color:#8a5a12;background:#fdf1dc;
+    border:1px solid #ecd4a8;border-radius:999px;padding:2px 7px;letter-spacing:-0.01em;
+  }
+  .feat-lab{
+    display:flex;align-items:center;gap:9px;margin:20px 2px 0;
+    font-size:12px;font-weight:800;color:var(--gold-deep);letter-spacing:-0.01em;
+  }
+  .feat-lab::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+  .feat-lab.plan{color:#7c8898}
+  .feat.plan{background:#fbfcfe;border-color:#e6ebf2}
+  .feat.plan .ico{background:linear-gradient(160deg,#f2f5f9,#e5eaf1)}
+  .feat.plan .ico svg{stroke:#7b8ca3}
 
   .photo-card{
     margin-top:16px;border-radius:16px;overflow:hidden;position:relative;
@@ -690,7 +704,7 @@
   <section class="sec" id="location">
     <p class="eyebrow">Location &amp; Growth</p>
     <h2>동탄역 → 지제역<br>다음은 <em>천안아산역</em></h2>
-    <p class="sec-lead">GTX 시대의 다음 축이 천안아산역으로 이어집니다.</p>
+    <p class="sec-lead">KTX·SRT 2배 증편, 광역복합환승센터, 컨벤션센터까지 — 확정된 사업과 추진 중인 사업을 구분해 정리했습니다.</p>
 
     <div class="route">
       <div class="stop">
@@ -710,18 +724,26 @@
     </div>
 
     <div class="feats">
+      <p class="feat-lab">확정 · 진행 중</p>
       <div class="feat">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M9 21l-2-3M15 21l2-3"/><path d="M4 18h16"/></svg></div>
         <div class="txt">
-          <span class="t">광역복합환승센터</span>
-          <span class="s">KTX·SRT·GTX-C 연장 추진이 만나는 교통 허브</span>
+          <span class="t">평택~오송 KTX 2복선화</span>
+          <span class="s">2028년 말 개통 목표 · 46.9km 4선로 확장, 선로 용량 190→380회(2배) · 천안아산역 지하구난역 포함</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h13l-2.6-2.6M20 17H7l2.6 2.6"/><path d="M17 7v3M7 17v-3"/></svg></div>
+        <div class="txt">
+          <span class="t">광역복합환승센터 · 무빙워크</span>
+          <span class="s">2030년 완공 목표 · 사업비 6,735억 원 · 무빙워크 연결통로로 역·정류장·지하 환승주차장(1,500면) 연결</span>
         </div>
       </div>
       <div class="feat">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 9.5h18"/><path d="M6 9.5V21M10 9.5V21M14 9.5V21M18 9.5V21"/><path d="M4.5 9.5 6.5 3h11l2 6.5"/></svg></div>
         <div class="txt">
-          <span class="t">국제전시컨벤션센터 건립</span>
-          <span class="s">대규모 국제 행사·비즈니스 수요가 모이는 배후</span>
+          <span class="t">R&amp;D 집적지구 · 국제전시컨벤션센터</span>
+          <span class="s">2027년 준공 목표 · 연구·전시·MICE 배후 수요 · 세종~천안아산역 BRT 2단계 추진</span>
         </div>
       </div>
       <div class="feat">
@@ -736,6 +758,21 @@
         <div class="txt">
           <span class="t">삼성 천안캠퍼스·산단 직주근접</span>
           <span class="s">탄탄한 배후수요로 임대·실거주 모두 유리</span>
+        </div>
+      </div>
+      <p class="feat-lab plan">추진 · 공모 중 — 확정 아님</p>
+      <div class="feat plan">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 0 1 4 4v6"/></svg></div>
+        <div class="txt">
+          <span class="t">GTX-C 천안·아산 연장<span class="flag">추진 중</span></span>
+          <span class="s">지방재정 타당성조사 완료 · 지자체 협의·투자심사 진행 중</span>
+        </div>
+      </div>
+      <div class="feat plan">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 20V11a8 8 0 0 1 16 0v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></div>
+        <div class="txt">
+          <span class="t">5만 석 복합 돔구장<span class="flag">공모 추진 중</span></span>
+          <span class="s">천안아산역 1km 인근 · 문체부 공모 추진 중 · 12월 말 후보지 선정 예정</span>
         </div>
       </div>
     </div>
